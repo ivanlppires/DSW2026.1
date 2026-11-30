@@ -1,4 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
 
 const firebaseConfig = {
     apiKey: "AIzaSyAmHMWLjA3sB59BcxwFD-AMSuVMkJXEhXI",
@@ -9,10 +11,13 @@ const firebaseConfig = {
     appId: "1:215865145358:web:7c1d9b81baad72217fe45f"
 };
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
 
 const btnGoogle = document.querySelector('#google');
 
 btnGoogle.addEventListener('click', async () => {
-    const result = await app.auth().signInWithPopup(new app.auth.GoogleAuthProvider());
+    alert('chamando o login do Google');
+    const result = await signInWithPopup(auth, new GoogleAuthProvider());
     console.log(result);    
 })
