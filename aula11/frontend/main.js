@@ -1,7 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-
 const firebaseConfig = {
     apiKey: "AIzaSyAmHMWLjA3sB59BcxwFD-AMSuVMkJXEhXI",
     authDomain: "dsw20262.firebaseapp.com",
@@ -12,12 +11,21 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
-
+const divLogado = document.querySelector('#logado');
 const btnGoogle = document.querySelector('#google');
-
+const user = { name: '', email: '', accessToken: '', image:'' };
 btnGoogle.addEventListener('click', async () => {
-    alert('chamando o login do Google');
-    const result = await signInWithPopup(auth, new GoogleAuthProvider());
-    console.log(result);    
+    try {
+        const result = await signInWithPopup(auth, new GoogleAuthProvider());
+        const data = await result.user;
+        user.name = data.displayName;
+        user.email = data.email;
+        user.accessToken = data.accessToken;
+        user.image = data.photoURL;
+        divLogado.style.display = 'block';
+        document.querySelector('#username').innerHTML =  `<img src="${user.image}" width="30" height="30" style="border-radius: 50%;"> `;
+        document.querySelector('#username').innerHTML += user.name;
+    } catch (error) {
+        console.log(error);
+    }
 })
