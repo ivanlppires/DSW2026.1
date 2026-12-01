@@ -16,3 +16,7 @@ yarn-error.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Credenciais da conta de serviço do Firebase (nunca versionar)
+key.json
+*-firebase-adminsdk-*.json
