@@ -1,3 +1,4 @@
+/* *** LOGIN **** */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
@@ -29,3 +30,12 @@ btnGoogle.addEventListener('click', async () => {
         console.log(error);
     }
 })
+
+/* **** BUSCAR DADOS AUTENTICADOS **** */
+
+const btnAlunos = document.querySelector('#verAlunos');
+btnAlunos.addEventListener('click', async () => {
+    const result = await fetch('http://localhost:3000/alunos');
+    const data = await result.json();
+    console.log(data);
+});
