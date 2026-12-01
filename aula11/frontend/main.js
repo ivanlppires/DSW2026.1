@@ -32,10 +32,18 @@ btnGoogle.addEventListener('click', async () => {
 })
 
 /* **** BUSCAR DADOS AUTENTICADOS **** */
-
+const listaAlunos = document.querySelector('#alunos');
 const btnAlunos = document.querySelector('#verAlunos');
 btnAlunos.addEventListener('click', async () => {
-    const result = await fetch('http://localhost:3000/alunos');
+    const result = await fetch('http://localhost:3000/alunos', {
+        method: 'GET',
+        headers: {
+            'Authorization': `Bearer ${user.accessToken}`
+        }
+    });
     const data = await result.json();
-    console.log(data);
+    listaAlunos.innerHTML = '';
+    data.forEach(aluno => {
+        listaAlunos.innerHTML += `<li>${aluno.nome} - ${aluno.email}</li>`;
+    });
 });
