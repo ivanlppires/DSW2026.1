@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produtos — DSW</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Produtos</h1>
+        <p class="muted">Frontend e backend da aula de deploy. Cadastre um produto pelo celular!</p>
+
+        <form id="form-produto">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" maxlength="60" required>
+            <label for="preco">Preço (R$)</label>
+            <input id="preco" name="preco" type="number" step="0.01" min="0" required>
+            <button type="submit">Cadastrar</button>
+        </form>
+        <p id="mensagem" role="status"></p>
+
+        <ul id="lista"></ul>
+
+        <hr>
+        <p class="muted">API usada: <code id="api"></code> · <a id="docs" href="#">documentação (Swagger)</a></p>
+    </main>
+</body>
+</html>
